@@ -1,0 +1,9 @@
+name: say
+on: pull_request
+permissions: { pull-requests: write }
+jobs:
+  say:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh pr comment ${{ github.event.number }} -R ${{ github.repository }} --body "Test comment from the bot"
+        env: { GH_TOKEN: "${{ github.token }}" }
