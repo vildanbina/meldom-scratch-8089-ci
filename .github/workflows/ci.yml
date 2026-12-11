@@ -1,0 +1,13 @@
+name: CI
+on: pull_request
+permissions: {}
+jobs:
+  good:
+    runs-on: ubuntu-latest
+    steps: [{run: echo fine}]
+  bad:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo boom
+          exit 1
